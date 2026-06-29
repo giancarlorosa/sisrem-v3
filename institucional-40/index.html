@@ -1,0 +1,1222 @@
+<SCRIPT language=javascript>
+
+window.moveTo(0,0);
+if (document.all){
+		
+	top.window.resizeTo(screen.availWidth,screen.availHeight);
+	
+}else if(document.layers||document.getElementById){
+	
+	if(top.window.outerHeight<screen.availHeight||top.window.outerWidth<screen.availWidth){
+			
+		top.window.outerHeight = screen.availHeight;top.window.outerWidth = screen.availWidth;
+		
+	}
+
+}
+
+function pesq(rid) { //rid é o nome do span
+if (document.getElementById(rid).style.display == "none") { //se tiver fechado
+	current="block";
+}   
+else { //se tiver aberto
+	current="none";
+}        
+document.getElementById(rid).style.display = current;
+}
+
+function fecha(rid) { //rid é o nome do span
+current="none";
+document.getElementById(rid).style.display = current;
+}
+
+function flip(rid) { //rid é o nome do span
+	if (document.getElementById(rid).style.display == "none") { //se tiver fechado
+	current="block";
+	}   
+document.getElementById(rid).style.display = current;
+}
+
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+
+
+function tdover(cor, dest) {
+obj = document.getElementById(dest);
+obj.style.backgroundColor = cor;
+}
+
+function verifyjanela(url){
+   if( url.length > 0 ){
+	window.open(url,"promoPage","top=30,left=30,location=no,toolbar=no,directories=no,menubar=no,resizable=no,scrollbars=yes,width=440,height=500");
+   }
+}
+
+checkTAB=true;
+function SHOW(quem, tammax) {
+	if ( (quem.value.length == tammax) && (checkTAB) ) {
+		var i=0,j=0, indice=-1;
+		for (i=0; i<document.forms.length; i++) {
+			for (j=0; j<document.forms[i].elements.length; j++) {
+				if (document.forms[i].elements[j].name == quem.name) {
+					indice=i;
+					break;
+				}
+			}
+			if (indice != -1)
+		         break;
+		}
+		for (i=0; i<=document.forms[indice].elements.length; i++) {
+			if (document.forms[indice].elements[i].name == quem.name) {
+				while ( (document.forms[indice].elements[(i+1)].type == "hidden") &&
+						(i < document.forms[indice].elements.length) ) {
+							i++;
+				}
+				document.forms[indice].elements[(i+1)].focus();
+				checkTAB=false;
+				break;
+			}
+		}
+	}
+}
+function breakTAB(quem) 
+{ 
+   checkTAB=false; 
+} 
+
+function verifTAB() 
+{ 
+   checkTAB=true; 
+}
+
+function numeradores(){
+	if (document.all) // Internet Explorer
+	var tecla = event.keyCode;
+	else if(document.layers) // Nestcape
+	var tecla = e.which;
+	if ((tecla > 47 && tecla < 58) || tecla == 13) // numeros de 0 a 9
+	return true;
+	else
+	{
+	if (tecla != 8) // backspace
+	event.keyCode = 0;
+	//return false;
+	else
+	return true;
+	}
+}
+
+function formatar(src, mask){
+var i = src.value.length;
+var saida = mask.substring(0,1);
+var texto = mask.substring(i)
+	if (texto.substring(0,1) != saida){
+	src.value += texto.substring(0,1);
+	}
+	if (document.all) // Internet Explorer
+	var tecla = event.keyCode;
+	else if(document.layers) // Nestcape
+	var tecla = e.which;
+	if (tecla > 47 && tecla < 58) // numeros de 0 a 9
+	return true;
+	else
+	{
+	if (tecla != 8) // backspace
+	event.keyCode = 0;
+	//return false;
+	else
+	return true;
+	}
+}
+
+function marca_desmarca(form){
+itens = document.getElementById(form);
+	for(i=1;i < itens.length;i++){
+		if(itens[0].checked == true){
+			itens[i].checked = true;
+		}else{
+			itens[i].checked = false;
+		}
+	}
+}
+
+function paginacao_over(ident){
+	document.getElementById('pagina' + ident).className = "paginacao_over";
+}
+
+function paginacao_out(ident){
+	document.getElementById('pagina' + ident).className = "paginacao";
+}
+
+function chama(endereco){
+	document.location = endereco;
+}
+
+</script><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>:: ADMIN :: Angelo Recursos de Multas ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+<!--
+#Lancamento {
+	position:absolute;
+	width:325px;
+	height:350px;
+	border: 1px solid #C3C3C3;
+	z-index:9;
+	background-image: url(../imagem/semi_transparente.gif);
+	visibility: hidden;
+}
+ 
+-->
+</style>
+</head>
+<script type="text/javascript" src="../imagem/tinymce/jscripts/tiny_mce/tiny_mce.js"></script>
+<script type="text/javascript" src="../imagem/tinymce/jscripts/tiny_mce/tiny_mce_ini.js"></script>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="100" valign="top"> 
+      <table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td height="0"><link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr> 
+    <td height="106" valign="top" background="../imagem/cabecalho/index_cabecalho_bg.jpg"> 
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td width="270" valign="top"> 
+            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="../imagem/spacer.gif" width="10" height="10"></td>
+                <td valign="bottom"><img src="../imagem/spacer.gif" width="10" height="10"></td>
+              </tr>
+              <tr> 
+                <td width="12">&nbsp;</td>
+                <td valign="bottom"><img src="../imagem/logo_empresa.jpg" width="191" height="85" border="0"></td>
+              </tr>
+            </table>
+          </td>
+          <td height="100%" valign="top"> <div align="center"> 
+              <table width="328" border="0" cellspacing="0" cellpadding="0">
+                <tr> 
+                  <td width="10"><img src="../imagem/cabecalho/controle/index_cabecalho_canto_esq.jpg" width="10" height="13"></td>
+                  <td background="../imagem/cabecalho/controle/index_cabecalho_lin_sup.jpg"><img src="../imagem/cabecalho/controle/index_cabecalho_lin_sup.jpg" width="3" height="13"></td>
+                  <td width="13"><img src="../imagem/cabecalho/controle/index_cabecalho_canto_dir.jpg" width="13" height="13"></td>
+                </tr>
+                <tr> 
+                  <td background="../imagem/cabecalho/controle/index_cabecalho_lin_esq.jpg">&nbsp;</td>
+                  <td height="93" valign="top" bgcolor="#FFFFFF"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                      <tr> 
+                        <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr> 
+                              <td width="55"><img src="../imagem/icones/grandes/usuario_sem_imagem.jpg" width="49" height="39"></td>
+                              <td valign="top" class="textosite"><strong><font color="#333333">Administração do Sistema</font></strong><br> <font color="#333333">Desenvolvimento WEB 
+                                <br>
+                                </font></td>
+                              <td width="36"><a href="../usuario-91/index.html"><img src="../imagem/cabecalho/controle/index_cabecalho_usuario_edita.jpg" alt="altera seus dados atuais" width="36" height="36" border="0"></a></td>
+                            </tr>
+                          </table></td>
+                      </tr>
+                      <tr> 
+                        <td background="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg"><img src="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg" width="1" height="9"></td>
+                      </tr>
+                      <tr> 
+                        <td> <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr> 
+                              <td width="31"><a href="../painel/index.html"><img src="../imagem/cabecalho/controle/index_cabecalho_home.jpg" alt="volta para tela inicial" width="31" height="31" border="0"></a> 
+                                <div align="center"></div>
+                                <div align="center"></div></td>
+                              <td><div align="right"><a href="../info/index.html"><img src="../imagem/cabecalho/controle/index_cabecalho_sobre.jpg" alt="informa&ccedil;&otilde;es sobre o sistema" width="28" height="28" border="0"></a></div></td>
+                              <td width="65">
+<div align="center"></div></td>
+                              <td><a href="../ajuda/index.html"><img src="../imagem/cabecalho/controle/index_cabecalho_ajuda.jpg" alt="ajuda do sistema" width="27" height="27" border="0"></a></td>
+                              <td width="28"> <div align="right"><a href="#"><img src="../imagem/cabecalho/controle/index_cabecalho_logoff.jpg" alt="realiza o logof do sistema" width="28" height="28" border="0"></a></div></td>
+                            </tr>
+                          </table></td>
+                      </tr>
+                    </table></td>
+                  <td background="../imagem/cabecalho/controle/index_cabecalho_lin_dir.jpg">&nbsp;</td>
+                </tr>
+              </table>
+            </div></td>
+          <td width="270" valign="top"> 
+            <div align="right"> 
+              <table width="182" border="0" cellspacing="0" cellpadding="0">
+                <tr> 
+                  <td><img src="../imagem/cabecalho/index_cabecalho_sr_www.jpg" alt="Imaginis :: Internet Inteligente" width="182" height="25" border="0" usemap="#Map"></td>
+                </tr>
+                <tr> 
+                  <td><img src="../imagem/cabecalho/index_cabecalho_empresa_logo.jpg" width="182" height="40"></td>
+                </tr>
+                <tr> 
+                  <td><div align="right"><img src="../imagem/cabecalho/index_cabecalho_slogam_01.jpg" width="180" height="22"></div></td>
+                </tr>
+                <tr> 
+                  <td><div align="right"><img src="../imagem/cabecalho/index_cabecalho_slogam_02.jpg" width="120" height="19"></div></td>
+                </tr>
+              </table>
+            </div></td>
+        </tr>
+      </table></td>
+  </tr>
+	  <tr> 
+    <td height="27" background="../imagem/cabecalho/index_cabecalho_bg_base.jpg" class="textoapresentacao"><span class="textomaior">Boa tarde!</span> - segunda-feira, 22 de junho de 2026</td>
+  </tr>
+</table>
+<map name="Map">
+  <area shape="rect" coords="33,7,174,20" href="http://www.sistemaremoto.com.br/" target="_blank" alt="Sistema Remoto">
+</map>
+</td>
+        </tr>
+        <tr>
+          <td height="100%"> 
+            <link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+  <tr> 
+    	<td width="174" height="100%" valign="top" background="../imagem/lateral/index_lateral_bg.gif"><link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<table width="174" height="100%" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="100%" valign="top"><table width="95%" height="100%" border="0" align="left" cellpadding="0" cellspacing="0">
+        <tr> 
+          <td height="100%" valign="top"><table width="97%" height="100%" border="0" align="right" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td height="7"><img src="../imagem/spacer.gif" width="10" height="7"></td>
+              </tr>
+              <tr> 
+                <td height="27" bgcolor="#003399"><table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                    <tr> 
+                      <td width="20"><img src="../imagem/lateral/seta_titulo.gif" width="16" height="14"></td>
+                      <td class="textotitulos">Site</td>
+                    </tr>
+                  </table></td>
+              </tr>
+              <tr> 
+                <td height="100%" valign="top" bgcolor="#D0DCF4"> <table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td width="20"><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15" /></td>
+                      <td height="25" class="textosite"><a href="../noticia/index.html" title="controle de notícias"><font color="#333333">Controle de not&iacute;cias</font></a></td>
+                    </tr>
+                    <tr>
+                      <td><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15" /></td>
+                      <td height="25" class="textosite"><a href="../enquete/index.html" title="controle de enquetes"><font color="#333333">Controle de enquetes</font></a></td>
+                    </tr>
+                    <tr>
+                      <td><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15" /></td>
+                      <td height="25" class="textosite"><a href="../publicidade/index.html" title="controle de publicidade"><font color="#333333">Controle de publicidade</font></a></td>
+                    </tr>
+                    <tr>
+                      <td><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15" /></td>
+                      <td height="25" class="textosite">                        <a href="../institucional/index.html" title="controle institucional"> <font color="#333333">Controle institucional</font></a></td>
+                    </tr>
+                    <tr> 
+                      <td colspan="2"><img src="../imagem/spacer.gif" width="10" height="7"></td>
+                    </tr>
+                </table></td>
+              </tr>
+              
+                            <tr>
+                <td><p><img src="../imagem/spacer.gif" width="10" height="7" /></p></td>
+              </tr>
+              <tr>
+                <td height="27" bgcolor="#003399"><table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td width="20"><img src="../imagem/lateral/seta_titulo.gif" width="16" height="14" /></td>
+                    <td class="textotitulos">Newsletter</td>
+                  </tr>
+                </table></td>
+              </tr>
+              <tr>
+                <td height="100%" valign="top" bgcolor="#D0DCF4"><table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td width="20"><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15" /></td>
+                    <td height="25" class="textosite"><a href="../mailling/index.html" title="controle de e-mails"><font color="#333333">Controle 
+                      de e-mails</font></a></td>
+                  </tr>
+                  <tr>
+                    <td colspan="2"><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                  </tr>
+                </table></td>
+              </tr>
+              <tr> 
+                <td><p><img src="../imagem/spacer.gif" width="10" height="7"></p></td>
+              </tr>
+                            <tr> 
+                <td height="27" bgcolor="#003399"><table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                    <tr> 
+                      <td width="20"><img src="../imagem/lateral/seta_titulo.gif" width="16" height="14"></td>
+                      <td class="textotitulos">Acesso</td>
+                    </tr>
+                  </table></td>
+              </tr>
+              <tr> 
+                <td bgcolor="#D0DCF4"> <table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                    <tr> 
+                      <td width="20"><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15"></td>
+                      <td height="25" class="textosite"><a href="../painel/index.html" title="controle de usuários"><font color="#333333">Controle 
+                        de usu&aacute;rios</font></a></td>
+                    </tr>
+                    <tr> 
+                      <td colspan="2"><img src="../imagem/spacer.gif" width="10" height="7"></td>
+                    </tr>
+                  </table></td>
+              </tr>
+              <tr> 
+                <td><img src="../imagem/spacer.gif" width="10" height="7"></td>
+              </tr>
+          </table></td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+ 
+    </td>
+	    <td height="100%" valign="top">
+	<script>chama('../institucional-5/index.html')</script> 
+<script language=javascript>
+
+function confirma_secao(){
+	
+	d = document.form_envia_secao;
+	
+	if(d.nome.value=="" || d.nome.value.substring(0,1)==" "){
+	alert("Você deve informar um título para esta seção");
+	d.nome.focus();
+	return false;
+	}
+	if(d.indica_link.checked==true){
+		if(d.rota.value=="" || d.rota.value.substring(0,1)==" "){
+			alert("Você deve informar o endereço deste link");
+			d.rota.select();
+			return false;
+		}
+	}
+
+}
+
+function confirma_subsecao(){
+
+d = document.form_envia_subsecao;
+
+	if(d.nome.value=="" || d.nome.value.substring(0,1)==" "){
+		alert("Você deve informar um título para esta subseção");
+		d.nome.focus();
+		return false;
+	}
+	if(d.indica_link.checked==true){
+		if(d.rota.value=="" || d.rota.value.substring(0,1)==" "){
+			alert("Você deve informar o endereço deste link");
+			d.rota.select();
+			return false;
+		}
+	}
+
+}
+
+function confirma_institucional(){
+
+		
+	d = document.form_envia_institucional;
+	
+		
+		if(d.nome.value=="" || d.nome.value.substring(0,1)==" "){
+		alert("Você deve informar um título para este institucional");
+		d.nome.focus();
+		return false;
+	}
+	
+	var ctexto = new String (tinyMCE.get('texto').getContent());
+	var ocorrencia = ctexto.replace ( /&nbsp;/g, "" );
+	var ocorrencia = ocorrencia.replace ( /<p>/g, "" );
+	var ocorrencia = ocorrencia.replace ( /<\/p>/g, "" );
+	var ocorrencia = ocorrencia.replace ( /<br>/g, "" );
+	var ocorrencia = ocorrencia.replace ( /<\/br>/g, "" );
+	var ocorrencia = ocorrencia.replace ( /<br \/>/g, "" );
+	if(ocorrencia.length < 1){
+		alert('Você deve informar o conteúdo deste institucional');
+		tinyMCE.get('texto').focus();
+		return false;
+	}
+	
+}
+
+function confirma_secao_nome(){
+
+	d = document.form_pesquisa;
+	
+	if(d.secao_nome.value == "" || d.secao_nome.value.substr(0,1) == " "){
+		alert("Você deve indicar o conteúdo desta pesquisa!");
+		d.secao_nome.focus();
+		return false;
+	}
+
+}
+
+function confirma_subsecao_nome(){
+
+	d = document.form_pesquisa;
+	
+	if(d.subsecao_nome.value == "" || d.subsecao_nome.value.substr(0,1) == " "){
+		alert("Você deve indicar o conteúdo desta pesquisa!");
+		d.subsecao_nome.focus();
+		return false;
+	}
+
+}
+
+function confirma_institucional_nome(){
+
+	d = document.form_pesquisa;
+	
+	if(d.institucional_nome.value == "" || d.institucional_nome.value.substr(0,1) == " "){
+		alert("Você deve indicar o conteúdo desta pesquisa!");
+		d.institucional_nome.focus();
+		return false;
+	}
+
+}
+
+function confirma_institucional_entrada(){
+
+	d = document.form_pesquisa;
+	
+	if(d.institucional_entrada.value == "" || d.institucional_entrada.value.substr(0,1) == " "){
+		alert("Você deve indicar o conteúdo desta pesquisa!");
+		d.institucional_entrada.focus();
+		return false;
+	}
+
+}
+
+function confirma_institucional_texto(){
+
+	d = document.form_pesquisa;
+	
+	if(d.institucional_texto.value == "" || d.institucional_texto.value.substr(0,1) == " "){
+		alert("Você deve indicar o conteúdo desta pesquisa!");
+		d.institucional_texto.focus();
+		return false;
+	}
+
+}
+
+function confirma_quantidade(){
+
+	d = document.envia_imagem;
+	
+	if(d.radical.value == "" || d.radical.value.substr(0,1) == " "){
+		alert("Você deve indicar uma quantidade mínimina de imagens para o cadastro!");
+		d.radical.value = 1;
+		d.radical.select();
+		return false;
+	}
+	
+	if(d.radical.value != "" && d.radical.value < 1){
+		alert("Você deve indicar no mínimo um arquivo para cadastro!");
+		d.radical.value = 1;
+		d.radical.select();
+		return false;
+	}
+
+}
+
+function marca(){
+
+	document.envia_imagem.radical.select();
+
+}
+
+</script><link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr> 
+          <td height="38" valign="top" background="../imagem/ferramenta/index_ferramenta_btbg_sup.gif"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+              <td width="10"><img src="../imagem/ferramenta/index_ferramenta_inicio_bt.gif" width="10" height="36" /></td>
+                            <td width="100"><a href="../institucional/index.html"><img src="../imagem/icones/grandes/voltar_para_secao.jpg" alt="n&iacute;vel acima" border="0" /></a></td>
+              <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+                            <td width="117"><a href="#"><img src="../imagem/icones/grandes/nova_subsecao.jpg" alt="insere um novo item no sistema" width="117" height="36" border="0" /></a></td>
+              <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+                            <td width="116"><a href="#" onclick="pesq('pesquisa');fecha('legenda')"><img src="../imagem/icones/grandes/localizar_item.gif" alt="realiza pesquisa por item cadastrado no sistema" width="116" height="36" border="0" /></a></td>
+              <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+              <td width="95"><a href="#" onclick="pesq('legenda');fecha('pesquisa')"><img src="../imagem/icones/grandes/legendas.gif" alt="exibir legendas" width="95" height="36" border="0" /></a></td>
+              <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+                            <td>&nbsp;</td>
+            </tr>
+          </table></td>
+        </tr>
+        <tr> 
+          <td height="100%" valign="top"><table width="98%" height="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+        <tr> 
+          <td height="0%"><img src="../imagem/spacer.gif" width="10" height="3"></td>
+        </tr>
+        <tr> 
+          <td height="0%"><table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#6681D9">
+              <tr> 
+                <td width="10" height="30">&nbsp;</td>
+                <td class="textotitulos"><font color="#FFFFFF">&raquo;&raquo; 
+                  Controle Institucional</font></td>
+              </tr>
+            </table></td>
+        </tr>
+        <tr> 
+          <td height="0%"> <SPAN id="legenda" style="DISPLAY: none" ;> 
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tr bgcolor="#D6DFF5"> 
+                <td width="10" class="textotitulos">&nbsp;</td>
+                <td height="40" class="textotitulos"> <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                    <tr> 
+                      <td width="25" height="30" class="textosite"><img src="../imagem/icones/pequenas/seta_azul.gif" width="16" height="16"></td>
+                      <td class="textotitulos"><font color="#6681D9">Exibindo 
+                        legendas </font></td>
+                    </tr>
+                  </table></td>
+              </tr>
+              <tr bgcolor="#D6DFF5"> 
+                <td class="textosite">&nbsp;</td>
+                <td class="textosite"> <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                    
+                    <tr> 
+                      <td width="35" class="textosite"><div align="left"><img src="../imagem/icones/pequenas/imagem.gif" width="17" height="15"></div></td>
+                      <td height="20" class="textosite"><strong>Imagens:</strong> 
+                        significa que este institucional possui imagens cadastradas 
+                        no sistema.</td>
+                    </tr>
+                    <tr>
+                      <td class="textosite"><div align="left"><img src="../imagem/icones/pequenas/alerta_02.gif" alt="secao bloqueada" width="15" height="15" /></div></td>
+                      <td height="20" class="textosite"><strong>Bloqueio:</strong> significa que este intem encontra-se bloqueado para uso esclusivo do sistema.</td>
+                    </tr>
+                    
+                </table></td>
+              </tr>
+              <tr bgcolor="#D6DFF5"> 
+                <td class="textosite">&nbsp;</td>
+                <td height="25" class="textosite"><font color="#333333">Para mais 
+                  d&uacute;vidas utilize a ajuda do sistema.</font></td>
+              </tr>
+              <tr> 
+                <td colspan="2" background="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg" class="textosite"><img src="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg" width="1" height="9"></td>
+              </tr>
+            </table>
+            </SPAN> </td>
+        </tr>
+        <tr> 
+          <td height="0%"> <SPAN id="pesquisa" style="DISPLAY: none" ;> 
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tr>
+                <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td width="20" bgcolor="#D6DFF5">&nbsp;</td>
+                    <td width="300"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                            <tr>
+                        <td><table width="94%" border="0" align="center" cellpadding="0" cellspacing="0">
+                                                    <tr>
+                            <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                              <form method="post" name="form_pesquisa" id="form_pesquisa" action="#" onsubmit="return false;">
+                                <tr>
+                                  <td height="25" class="textotitulos"><font color="#6681D9">Por Nome
+                                      <font color="#6681D9">
+                                      <input name="mostra" type="hidden" id="mostra" value="nome" />
+                                      </font> <font color="#6681D9">
+                                      <input name="ativa_nome_subsecao" type="hidden" id="ativa_nome_subsecao" value="1" />
+                                      <font color="#6681D9">
+                                      <input name="id_secao" type="hidden" id="id_secao" value="2" />
+                                      </font></font></font></td>
+                                </tr>
+                                <tr>
+                                  <td class="textosite"><input name="subsecao_nome" type="text" class="caixapequisa" id="subsecao_nome" value="" /></td>
+                                </tr>
+                                                                <tr>
+                                  <td class="textosite"><font color="#333333">Digite 
+                                    aqui o nome da subse&ccedil;&atilde;o</font></td>
+                                </tr>
+                                                                <tr>
+                                  <td height="35" valign="bottom" class="textosite"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                    <tr>
+                                      <td><input name="image9" type="image" src="../imagem/icones/grandes/pesquisar.gif" alt="realizar pesquisa" width="92" height="23" /></td>
+                                                                          </tr>
+                                  </table></td>
+                                </tr>
+                              </form>
+                            </table></td>
+                          </tr>
+                                                    <tr>
+                            <td><img src="../imagem/spacer.gif" width="10" height="6" /></td>
+                          </tr>
+                          <tr>
+                            <td height="1" bgcolor="#000000"><img src="../imagem/spacer.gif" width="10" height="1" /></td>
+                          </tr>
+                          <tr>
+                            <td><table width="95%" border="0" align="center" cellpadding="0" cellspacing="0">
+                              <tr>
+                                <td height="17" width="1" style="background-color:#003399"><img src="../imagem/spacer.gif" width="1" height="5" /></td>
+                                <td id="pornome" class="pesquisamenusel"><div align="center">Nome
+                                                                  </div></td>
+                              </tr>
+                            </table></td>
+                          </tr>
+                                                    <tr>
+                            <td align="center" valign="top" class="textosite">&nbsp;</td>
+                          </tr>
+                        </table></td>
+                      </tr>
+                                            </table></td>
+                    <td valign="top" bgcolor="#D6DFF5"><table width="97%" border="0" align="center" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                      </tr>
+                      <tr>
+                        <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                          <tr>
+                            <td width="20"><img src="../imagem/icones/pequenas/detalhes.gif" width="17" height="17" /></td>
+                            <td height="25" class="textotitulos"><font color="#003399">Filtros!</font></td>
+                          </tr>
+                        </table></td>
+                      </tr>
+                      <tr>
+                        <td><p align="justify" class="textosite"><font color="#003399">Para ajudar a administra&ccedil;&atilde;o de seus registros, utilize os filtros ao lado seguindo a sua necessidade.</font></p></td>
+                      </tr>
+                      <tr>
+                        <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                </table></td>
+              </tr>
+              <tr>
+                <td background="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg"><img src="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg" width="1" height="9" /></td>
+              </tr>
+          </table>
+            </SPAN> </td>
+        </tr>
+                    <tr> 
+            <td height="100%" valign="top"><table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+              <form method="post" name="form_deleta" id="form_deleta2" action="#" onsubmit="return false;">
+                <tr>
+                  <td height="0%"><table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#D6DFF5">
+                      <tr>
+                        <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                              <td width="10" class="textotitulos">&nbsp;</td>
+                              <td height="40" class="textotitulos"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                  <tr>
+                                    <td width="25" height="30" class="textosite"><img src="../imagem/icones/pequenas/seta_azul.gif" width="16" height="16" /></td>
+                                    <td class="textotitulos"><font color="#6681D9">Listagem 
+                                      de subse&ccedil;&otilde;es dentro de &raquo;&raquo; Institucional [2] </font></td>
+                                  </tr>
+                              </table></td>
+                            </tr>
+                            <tr>
+                              <td class="textosite">&nbsp;</td>
+                              <td height="15" class="textosite"><font color="#333333">Para 
+                                mais detalhes clique na subse&ccedil;&atilde;o</font></td>
+                            </tr>
+                                                        <tr>
+                              <td colspan="2" class="textosite"><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                            </tr>
+                        </table></td>
+                        <td width="112" valign="bottom"><input name="image2" type="image" onclick="return confirm('Esta opera&ccedil;&atilde;o n&atilde;o poder&aacute; ser desfeita. Deseja continuar?')" src="../imagem/icones/grandes/excluir_itens_selecionados.gif" alt="exclui do sistema todos os itens selecionados" width="107" height="38" /></td>
+                      </tr>
+                  </table></td>
+                </tr>
+                <tr>
+                  <td><img src="../imagem/spacer.gif" width="10" height="3" /></td>
+                </tr>
+                <tr>
+                  <td height="100%"><table width="100%" height="100%" border="1" cellpadding="0" cellspacing="0" bordercolor="#003399">
+                      <tr>
+                        <td height="25" bgcolor="#003399" class="textorecuo"><strong><font color="#FFFFFF">Listagem 
+                          de Subse&ccedil;&otilde;es</font></strong></td>
+                      </tr>
+                      <tr>
+                        <td height="100%" valign="top"><table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+                            <tr>
+                              <td height="100%" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                  <tr>
+                                    <td width="746" height="22" bgcolor="#D6DFF5" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                      <tr>
+                                        <td width="22">
+                                                                                <input name="pai" type="checkbox" id="pai" onclick="marca_desmarca(this.form.id)" />
+                                                                                </td>
+                                        <td class="textosite"><font color="#000000" class="textorecuo">Subse&ccedil;&atilde;o</font></td>
+                                      </tr>
+                                    </table></td>
+                                                                        <td width="80" bgcolor="#D6DFF5" class="textosite"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="50" class="textosite"><font color="#000000">Ordernar</font></td>
+                                                                                  </tr>
+                                    </table></td>
+                                                                        <td width="140" bgcolor="#D6DFF5" class="textosite"><font color="#000000">Identifica&ccedil;&atilde;o</font></td>
+                                    <td width="140" bgcolor="#D6DFF5" class="textosite"><font color="#000000">Institucionais</font></td>
+                                  </tr>
+                                                                    <tr id="tr2" onmouseover="tdover('#E7E6DE', 'tr2')" onmouseout="tdover('#FFFFFF', 'tr2')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="22">                                                                                            <input type="checkbox" name="deleta2" value="2" />
+                                                                                            </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('2'),
+									fecha(3),fecha(5),fecha(4),fecha(6)									"> <font color="#333333">
+                                                                                        <strong>
+                                                                                        Serviços                                          </strong></font></a></td>
+                                        </tr>
+                                    </table></td>
+                                                                        <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="25"><div align="center">
+                                                                                            <img src="../imagem/icones/pequenas/para_cima_cinza.gif" alt="ordernar para cima" width="16" height="16" border="0" /></a></div></td>
+                                          <td width="25"><div align="center">
+                                                                                            <a href="../institucional-15/index.html">
+                                                                                            <img src="../imagem/icones/pequenas/para_baixo.gif" alt="ordernar para baixo" width="16" height="16" border="0" /></a></div></td>
+                                                                                    <td width="5"><img src="../imagem/spacer.gif" width="5" height="10" /></td>
+                                        </tr>
+                                    </table></td>
+                                                                        <td class="textosite"><strong><font color="#333333">ID 
+                                      =
+                                      2                                    </font> </strong></td>
+                                    <td class="textosite"><font color="#333333"><strong>4</strong> relacionados</font></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="4" bgcolor="#E7E6DE" class="textorecuo"><span id="2" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                                                                            <tr>
+                                                <td width="21"><div align="center"><img src="../imagem/icones/pequenas/seta_enter.gif" width="8" height="9" /></div></td>
+                                                <td class="textosite"><font color="#333333">&Uacute;ltimo texto institucional inseridos as <strong>20:45:41</strong> do dia <strong>22/04/2010</strong></font> <span class="letrasmiudas"><a href="../institucional-1/index.html" title="ver mais sobre [ Recursos de Multas ]"><font color="#006600">[ mais detalhes ]</font></a></span> </td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><div align="center"><img src="../imagem/icones/pequenas/seta_enter.gif" width="8" height="9" /></div></td>
+                                                <td class="textosite"><font color="#333333"><strong><font color="#990000">N&atilde;o h&aacute; </font></strong>textos institucionais bloqueados</font> </td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td>&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="../institucional-8/index.html"><img src="../imagem/icones/grandes/acessar.gif" alt="acessa institucionais relacionados" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr3" onmouseover="tdover('#E7E6DE', 'tr3')" onmouseout="tdover('#FFFFFF', 'tr3')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="22">                                                                                            <input type="checkbox" name="deleta3" value="3" />
+                                                                                            </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('3'),
+									fecha(2),fecha(5),fecha(4),fecha(6)									"> <font color="#333333">
+                                                                                        <strong>
+                                                                                        Sobre Nós                                          </strong></font></a></td>
+                                        </tr>
+                                    </table></td>
+                                                                        <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="25"><div align="center">
+                                                                                            <a href="../institucional-38/index.html">
+                                                                                            <img src="../imagem/icones/pequenas/para_cima.gif" alt="ordernar para cima" width="16" height="16" border="0" /></a></div></td>
+                                          <td width="25"><div align="center">
+                                                                                            <a href="../institucional-17/index.html">
+                                                                                            <img src="../imagem/icones/pequenas/para_baixo.gif" alt="ordernar para baixo" width="16" height="16" border="0" /></a></div></td>
+                                                                                    <td width="5"><img src="../imagem/spacer.gif" width="5" height="10" /></td>
+                                        </tr>
+                                    </table></td>
+                                                                        <td class="textosite"><strong><font color="#333333">ID 
+                                      =
+                                      3                                    </font> </strong></td>
+                                    <td class="textosite"><font color="#333333"><strong>3</strong> relacionados</font></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="4" bgcolor="#E7E6DE" class="textorecuo"><span id="3" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                                                                            <tr>
+                                                <td width="21"><div align="center"><img src="../imagem/icones/pequenas/seta_enter.gif" width="8" height="9" /></div></td>
+                                                <td class="textosite"><font color="#333333">&Uacute;ltimo texto institucional inseridos as <strong>22:50:48</strong> do dia <strong>06/05/2010</strong></font> <span class="letrasmiudas"><a href="../institucional-25/index.html" title="ver mais sobre [ Nossos Serviços ]"><font color="#006600">[ mais detalhes ]</font></a></span> </td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><div align="center"><img src="../imagem/icones/pequenas/seta_enter.gif" width="8" height="9" /></div></td>
+                                                <td class="textosite"><font color="#333333"><strong><font color="#990000">N&atilde;o h&aacute; </font></strong>textos institucionais bloqueados</font> </td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td>&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="../institucional-9/index.html"><img src="../imagem/icones/grandes/acessar.gif" alt="acessa institucionais relacionados" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr5" onmouseover="tdover('#E7E6DE', 'tr5')" onmouseout="tdover('#FFFFFF', 'tr5')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="22">                                                                                            <input type="checkbox" name="deleta5" value="5" />
+                                                                                            </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('5'),
+									fecha(2),fecha(3),fecha(4),fecha(6)									"> <font color="#333333">
+                                                                                        <strong>
+                                                                                        Mensagens                                          </strong></font></a></td>
+                                        </tr>
+                                    </table></td>
+                                                                        <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="25"><div align="center">
+                                                                                            <a href="../institucional-16/index.html">
+                                                                                            <img src="../imagem/icones/pequenas/para_cima.gif" alt="ordernar para cima" width="16" height="16" border="0" /></a></div></td>
+                                          <td width="25"><div align="center">
+                                                                                            <a href="../institucional-16/index.html">
+                                                                                            <img src="../imagem/icones/pequenas/para_baixo.gif" alt="ordernar para baixo" width="16" height="16" border="0" /></a></div></td>
+                                                                                    <td width="5"><img src="../imagem/spacer.gif" width="5" height="10" /></td>
+                                        </tr>
+                                    </table></td>
+                                                                        <td class="textosite"><strong><font color="#333333">ID 
+                                      =
+                                      5                                    </font> </strong></td>
+                                    <td class="textosite"><font color="#333333"><strong>30</strong> relacionados</font></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="4" bgcolor="#E7E6DE" class="textorecuo"><span id="5" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                                                                            <tr>
+                                                <td width="21"><div align="center"><img src="../imagem/icones/pequenas/seta_enter.gif" width="8" height="9" /></div></td>
+                                                <td class="textosite"><font color="#333333">&Uacute;ltimo texto institucional inseridos as <strong>23:28:42</strong> do dia <strong>29/04/2010</strong></font> <span class="letrasmiudas"><a href="../institucional-30/index.html" title="ver mais sobre [ Nunca misture álcool com direção pois esta combinação pode ser fatal ]"><font color="#006600">[ mais detalhes ]</font></a></span> </td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><div align="center"><img src="../imagem/icones/pequenas/seta_enter.gif" width="8" height="9" /></div></td>
+                                                <td class="textosite"><font color="#333333">Todos textos institucionais encontram-se <font color="#006600"><strong>desbloqueados</strong></font></font> </td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td>&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="../institucional-13/index.html"><img src="../imagem/icones/grandes/acessar.gif" alt="acessa institucionais relacionados" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr4" onmouseover="tdover('#E7E6DE', 'tr4')" onmouseout="tdover('#FFFFFF', 'tr4')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="22">                                                                                            <input type="checkbox" name="deleta4" value="4" />
+                                                                                            </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('4'),
+									fecha(2),fecha(3),fecha(5),fecha(6)									"> <font color="#333333">
+                                                                                        <strong>
+                                                                                        Dicas                                          </strong></font></a></td>
+                                        </tr>
+                                    </table></td>
+                                                                        <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="25"><div align="center">
+                                                                                            <a href="../institucional-17/index.html">
+                                                                                            <img src="../imagem/icones/pequenas/para_cima.gif" alt="ordernar para cima" width="16" height="16" border="0" /></a></div></td>
+                                          <td width="25"><div align="center">
+                                                                                            <a href="../institucional-17/index.html">
+                                                                                            <img src="../imagem/icones/pequenas/para_baixo.gif" alt="ordernar para baixo" width="16" height="16" border="0" /></a></div></td>
+                                                                                    <td width="5"><img src="../imagem/spacer.gif" width="5" height="10" /></td>
+                                        </tr>
+                                    </table></td>
+                                                                        <td class="textosite"><strong><font color="#333333">ID 
+                                      =
+                                      4                                    </font> </strong></td>
+                                    <td class="textosite"><font color="#333333"><strong>4</strong> relacionados</font></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="4" bgcolor="#E7E6DE" class="textorecuo"><span id="4" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                                                                            <tr>
+                                                <td width="21"><div align="center"><img src="../imagem/icones/pequenas/seta_enter.gif" width="8" height="9" /></div></td>
+                                                <td class="textosite"><font color="#333333">&Uacute;ltimo texto institucional inseridos as <strong>19:30:24</strong> do dia <strong>24/04/2010</strong></font> <span class="letrasmiudas"><a href="../institucional-10/index.html" title="ver mais sobre [ Busque notícias importantes ]"><font color="#006600">[ mais detalhes ]</font></a></span> </td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><div align="center"><img src="../imagem/icones/pequenas/seta_enter.gif" width="8" height="9" /></div></td>
+                                                <td class="textosite"><font color="#333333"><strong><font color="#990000">N&atilde;o h&aacute; </font></strong>textos institucionais bloqueados</font> </td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td>&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="../institucional-12/index.html"><img src="../imagem/icones/grandes/acessar.gif" alt="acessa institucionais relacionados" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr6" onmouseover="tdover('#E7E6DE', 'tr6')" onmouseout="tdover('#FFFFFF', 'tr6')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="22">                                                                                            <input type="checkbox" name="deleta6" value="6" />
+                                                                                            </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('6'),
+									fecha(2),fecha(3),fecha(5),fecha(4)									"> <font color="#333333">
+                                                                                        <strong>
+                                                                                        Textos Fixos                                          </strong></font></a></td>
+                                        </tr>
+                                    </table></td>
+                                                                        <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="25"><div align="center">
+                                                                                            <a href="../institucional-41/index.html">
+                                                                                            <img src="../imagem/icones/pequenas/para_cima.gif" alt="ordernar para cima" width="16" height="16" border="0" /></a></div></td>
+                                          <td width="25"><div align="center">
+                                                                                            <img src="../imagem/icones/pequenas/para_baixo_cinza.gif" alt="ordernar para baixo" width="16" height="16" border="0" /></a></div></td>
+                                                                                    <td width="5"><img src="../imagem/spacer.gif" width="5" height="10" /></td>
+                                        </tr>
+                                    </table></td>
+                                                                        <td class="textosite"><strong><font color="#333333">ID 
+                                      =
+                                      6                                    </font> </strong></td>
+                                    <td class="textosite"><font color="#333333"><strong>10</strong> relacionados</font></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="4" bgcolor="#E7E6DE" class="textorecuo"><span id="6" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                                                                            <tr>
+                                                <td width="21"><div align="center"><img src="../imagem/icones/pequenas/seta_enter.gif" width="8" height="9" /></div></td>
+                                                <td class="textosite"><font color="#333333">&Uacute;ltimo texto institucional inseridos as <strong>21:52:06</strong> do dia <strong>27/04/2010</strong></font> <span class="letrasmiudas"><a href="../institucional-18/index.html" title="ver mais sobre [ Página Inicial - Apresentação ]"><font color="#006600">[ mais detalhes ]</font></a></span> </td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><div align="center"><img src="../imagem/icones/pequenas/seta_enter.gif" width="8" height="9" /></div></td>
+                                                <td class="textosite"><font color="#333333"><strong><font color="#990000">N&atilde;o h&aacute; </font></strong>textos institucionais bloqueados</font> </td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td>&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="../institucional-14/index.html"><img src="../imagem/icones/grandes/acessar.gif" alt="acessa institucionais relacionados" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                                                                            <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                                                  </table></td>
+                            </tr>
+                            <tr>
+                              <td height="36" bgcolor="#6681D9"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                                                <tr>
+                                  <td width="10">&nbsp;</td>
+                                  <td><span class="textosite" style="color:#FFF">
+                                    <font color="#FFFFFF">Visualizando <strong>1 - 5</strong> de <strong>5</strong> registros</font>                                  </span></td>
+                                  <td><table width="0" border="0" align="right" cellpadding="5" cellspacing="0">
+                                    <tr>
+                                                                            <td><div align="center">
+                                        <table title="página 1" id="pagina1" width="20" border="0" align="center" cellpadding="2" cellspacing="0" class="paginacao_select">
+                                          <tr>
+                                            <td><div align="center" > 1</div></td>
+                                          </tr>
+                                        </table>
+                                      </div></td>
+                                                                                                                </tr>
+                                  </table></td>
+                                  <td width="10">&nbsp;</td>
+                                </tr>
+                              </table></td>
+                            </tr>
+                        </table></td>
+                      </tr>
+                  </table></td>
+                </tr>
+              </form>
+            </table></td>
+          </tr>
+           
+          <tr> 
+            <td height="0%">&nbsp;</td>
+          </tr>
+      </table>
+      
+    </td>
+        </tr>
+        <tr> 
+          
+    <td height="38" valign="bottom" background="../imagem/ferramenta/index_ferramenta_btbg_if.gif"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="10"><img src="../imagem/ferramenta/index_ferramenta_inicio_bt.gif" width="10" height="36" /></td>
+                <td width="100"><a href="../institucional/index.html"><img src="../imagem/icones/grandes/voltar_para_secao.jpg" alt="n&iacute;vel acima" border="0" /></a></td>
+        <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+                <td width="117"><a href="#"><img src="../imagem/icones/grandes/nova_subsecao.jpg" alt="insere um novo item no sistema" width="117" height="36" border="0" /></a></td>
+        <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+                <td width="116"><a href="#" onclick="pesq('pesquisa');fecha('legenda')"><img src="../imagem/icones/grandes/localizar_item.gif" alt="realiza pesquisa por item cadastrado no sistema" width="116" height="36" border="0" /></a></td>
+        <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+        <td width="95"><a href="#" onclick="pesq('legenda');fecha('pesquisa')"><img src="../imagem/icones/grandes/legendas.gif" alt="exibir legendas" width="95" height="36" border="0" /></a></td>
+        <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+                <td>&nbsp;</td>
+      </tr>
+    </table></td>
+        </tr>
+      </table>
+	</td>
+  </tr>
+</table>
+          </td>
+        </tr>
+        <tr>
+          <td height="0"><link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr> 
+    <td background="../imagem/base/index_base_bg_sup.gif"> <div align="right">
+        <table width="98%" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td><div align="right" class="textosite"><strong><font color="#999999">Vers&atilde;o 
+                3.0</font></strong></div></td>
+            <td width="5"><img src="../imagem/base/index_base_bg_sup.gif" width="5" height="26"></td>
+          </tr>
+        </table>
+      </div></td>
+  </tr>
+  <tr> 
+    <td background="../imagem/base/index_base_bg_if.gif"><img src="../imagem/base/index_base_bg_if.gif" width="3" height="11"></td>
+  </tr>
+</table>
+</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,2181 @@
+<SCRIPT language=javascript>
+
+window.moveTo(0,0);
+if (document.all){
+		
+	top.window.resizeTo(screen.availWidth,screen.availHeight);
+	
+}else if(document.layers||document.getElementById){
+	
+	if(top.window.outerHeight<screen.availHeight||top.window.outerWidth<screen.availWidth){
+			
+		top.window.outerHeight = screen.availHeight;top.window.outerWidth = screen.availWidth;
+		
+	}
+
+}
+
+function pesq(rid) { //rid é o nome do span
+if (document.getElementById(rid).style.display == "none") { //se tiver fechado
+	current="block";
+}   
+else { //se tiver aberto
+	current="none";
+}        
+document.getElementById(rid).style.display = current;
+}
+
+function fecha(rid) { //rid é o nome do span
+current="none";
+document.getElementById(rid).style.display = current;
+}
+
+function flip(rid) { //rid é o nome do span
+	if (document.getElementById(rid).style.display == "none") { //se tiver fechado
+	current="block";
+	}   
+document.getElementById(rid).style.display = current;
+}
+
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+
+
+function tdover(cor, dest) {
+obj = document.getElementById(dest);
+obj.style.backgroundColor = cor;
+}
+
+function verifyjanela(url){
+   if( url.length > 0 ){
+	window.open(url,"promoPage","top=30,left=30,location=no,toolbar=no,directories=no,menubar=no,resizable=no,scrollbars=yes,width=440,height=500");
+   }
+}
+
+checkTAB=true;
+function SHOW(quem, tammax) {
+	if ( (quem.value.length == tammax) && (checkTAB) ) {
+		var i=0,j=0, indice=-1;
+		for (i=0; i<document.forms.length; i++) {
+			for (j=0; j<document.forms[i].elements.length; j++) {
+				if (document.forms[i].elements[j].name == quem.name) {
+					indice=i;
+					break;
+				}
+			}
+			if (indice != -1)
+		         break;
+		}
+		for (i=0; i<=document.forms[indice].elements.length; i++) {
+			if (document.forms[indice].elements[i].name == quem.name) {
+				while ( (document.forms[indice].elements[(i+1)].type == "hidden") &&
+						(i < document.forms[indice].elements.length) ) {
+							i++;
+				}
+				document.forms[indice].elements[(i+1)].focus();
+				checkTAB=false;
+				break;
+			}
+		}
+	}
+}
+function breakTAB(quem) 
+{ 
+   checkTAB=false; 
+} 
+
+function verifTAB() 
+{ 
+   checkTAB=true; 
+}
+
+function numeradores(){
+	if (document.all) // Internet Explorer
+	var tecla = event.keyCode;
+	else if(document.layers) // Nestcape
+	var tecla = e.which;
+	if ((tecla > 47 && tecla < 58) || tecla == 13) // numeros de 0 a 9
+	return true;
+	else
+	{
+	if (tecla != 8) // backspace
+	event.keyCode = 0;
+	//return false;
+	else
+	return true;
+	}
+}
+
+function formatar(src, mask){
+var i = src.value.length;
+var saida = mask.substring(0,1);
+var texto = mask.substring(i)
+	if (texto.substring(0,1) != saida){
+	src.value += texto.substring(0,1);
+	}
+	if (document.all) // Internet Explorer
+	var tecla = event.keyCode;
+	else if(document.layers) // Nestcape
+	var tecla = e.which;
+	if (tecla > 47 && tecla < 58) // numeros de 0 a 9
+	return true;
+	else
+	{
+	if (tecla != 8) // backspace
+	event.keyCode = 0;
+	//return false;
+	else
+	return true;
+	}
+}
+
+function marca_desmarca(form){
+itens = document.getElementById(form);
+	for(i=1;i < itens.length;i++){
+		if(itens[0].checked == true){
+			itens[i].checked = true;
+		}else{
+			itens[i].checked = false;
+		}
+	}
+}
+
+function paginacao_over(ident){
+	document.getElementById('pagina' + ident).className = "paginacao_over";
+}
+
+function paginacao_out(ident){
+	document.getElementById('pagina' + ident).className = "paginacao";
+}
+
+function chama(endereco){
+	document.location = endereco;
+}
+
+</script><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>:: ADMIN :: Angelo Recursos de Multas ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+<!--
+#Lancamento {
+	position:absolute;
+	width:325px;
+	height:350px;
+	border: 1px solid #C3C3C3;
+	z-index:9;
+	background-image: url(../imagem/semi_transparente.gif);
+	visibility: hidden;
+}
+ 
+-->
+</style>
+</head>
+<script type="text/javascript" src="../imagem/tinymce/jscripts/tiny_mce/tiny_mce.js"></script>
+<script type="text/javascript" src="../imagem/tinymce/jscripts/tiny_mce/tiny_mce_ini.js"></script>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="100" valign="top"> 
+      <table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td height="0"><link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr> 
+    <td height="106" valign="top" background="../imagem/cabecalho/index_cabecalho_bg.jpg"> 
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td width="270" valign="top"> 
+            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="../imagem/spacer.gif" width="10" height="10"></td>
+                <td valign="bottom"><img src="../imagem/spacer.gif" width="10" height="10"></td>
+              </tr>
+              <tr> 
+                <td width="12">&nbsp;</td>
+                <td valign="bottom"><img src="../imagem/logo_empresa.jpg" width="191" height="85" border="0"></td>
+              </tr>
+            </table>
+          </td>
+          <td height="100%" valign="top"> <div align="center"> 
+              <table width="328" border="0" cellspacing="0" cellpadding="0">
+                <tr> 
+                  <td width="10"><img src="../imagem/cabecalho/controle/index_cabecalho_canto_esq.jpg" width="10" height="13"></td>
+                  <td background="../imagem/cabecalho/controle/index_cabecalho_lin_sup.jpg"><img src="../imagem/cabecalho/controle/index_cabecalho_lin_sup.jpg" width="3" height="13"></td>
+                  <td width="13"><img src="../imagem/cabecalho/controle/index_cabecalho_canto_dir.jpg" width="13" height="13"></td>
+                </tr>
+                <tr> 
+                  <td background="../imagem/cabecalho/controle/index_cabecalho_lin_esq.jpg">&nbsp;</td>
+                  <td height="93" valign="top" bgcolor="#FFFFFF"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                      <tr> 
+                        <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr> 
+                              <td width="55"><img src="../imagem/icones/grandes/usuario_sem_imagem.jpg" width="49" height="39"></td>
+                              <td valign="top" class="textosite"><strong><font color="#333333">Administração do Sistema</font></strong><br> <font color="#333333">Desenvolvimento WEB 
+                                <br>
+                                </font></td>
+                              <td width="36"><a href="../usuario-91/index.html"><img src="../imagem/cabecalho/controle/index_cabecalho_usuario_edita.jpg" alt="altera seus dados atuais" width="36" height="36" border="0"></a></td>
+                            </tr>
+                          </table></td>
+                      </tr>
+                      <tr> 
+                        <td background="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg"><img src="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg" width="1" height="9"></td>
+                      </tr>
+                      <tr> 
+                        <td> <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr> 
+                              <td width="31"><a href="../painel/index.html"><img src="../imagem/cabecalho/controle/index_cabecalho_home.jpg" alt="volta para tela inicial" width="31" height="31" border="0"></a> 
+                                <div align="center"></div>
+                                <div align="center"></div></td>
+                              <td><div align="right"><a href="../info/index.html"><img src="../imagem/cabecalho/controle/index_cabecalho_sobre.jpg" alt="informa&ccedil;&otilde;es sobre o sistema" width="28" height="28" border="0"></a></div></td>
+                              <td width="65">
+<div align="center"></div></td>
+                              <td><a href="../ajuda/index.html"><img src="../imagem/cabecalho/controle/index_cabecalho_ajuda.jpg" alt="ajuda do sistema" width="27" height="27" border="0"></a></td>
+                              <td width="28"> <div align="right"><a href="#"><img src="../imagem/cabecalho/controle/index_cabecalho_logoff.jpg" alt="realiza o logof do sistema" width="28" height="28" border="0"></a></div></td>
+                            </tr>
+                          </table></td>
+                      </tr>
+                    </table></td>
+                  <td background="../imagem/cabecalho/controle/index_cabecalho_lin_dir.jpg">&nbsp;</td>
+                </tr>
+              </table>
+            </div></td>
+          <td width="270" valign="top"> 
+            <div align="right"> 
+              <table width="182" border="0" cellspacing="0" cellpadding="0">
+                <tr> 
+                  <td><img src="../imagem/cabecalho/index_cabecalho_sr_www.jpg" alt="Imaginis :: Internet Inteligente" width="182" height="25" border="0" usemap="#Map"></td>
+                </tr>
+                <tr> 
+                  <td><img src="../imagem/cabecalho/index_cabecalho_empresa_logo.jpg" width="182" height="40"></td>
+                </tr>
+                <tr> 
+                  <td><div align="right"><img src="../imagem/cabecalho/index_cabecalho_slogam_01.jpg" width="180" height="22"></div></td>
+                </tr>
+                <tr> 
+                  <td><div align="right"><img src="../imagem/cabecalho/index_cabecalho_slogam_02.jpg" width="120" height="19"></div></td>
+                </tr>
+              </table>
+            </div></td>
+        </tr>
+      </table></td>
+  </tr>
+	  <tr> 
+    <td height="27" background="../imagem/cabecalho/index_cabecalho_bg_base.jpg" class="textoapresentacao"><span class="textomaior">Boa tarde!</span> - segunda-feira, 22 de junho de 2026</td>
+  </tr>
+</table>
+<map name="Map">
+  <area shape="rect" coords="33,7,174,20" href="http://www.sistemaremoto.com.br/" target="_blank" alt="Sistema Remoto">
+</map>
+</td>
+        </tr>
+        <tr>
+          <td height="100%"> 
+            <link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+  <tr> 
+    	<td width="174" height="100%" valign="top" background="../imagem/lateral/index_lateral_bg.gif"><link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<table width="174" height="100%" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="100%" valign="top"><table width="95%" height="100%" border="0" align="left" cellpadding="0" cellspacing="0">
+        <tr> 
+          <td height="100%" valign="top"><table width="97%" height="100%" border="0" align="right" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td height="7"><img src="../imagem/spacer.gif" width="10" height="7"></td>
+              </tr>
+              <tr> 
+                <td height="27" bgcolor="#003399"><table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                    <tr> 
+                      <td width="20"><img src="../imagem/lateral/seta_titulo.gif" width="16" height="14"></td>
+                      <td class="textotitulos">Site</td>
+                    </tr>
+                  </table></td>
+              </tr>
+              <tr> 
+                <td height="100%" valign="top" bgcolor="#D0DCF4"> <table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td width="20"><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15" /></td>
+                      <td height="25" class="textosite"><a href="../noticia/index.html" title="controle de notícias"><font color="#333333">Controle de not&iacute;cias</font></a></td>
+                    </tr>
+                    <tr>
+                      <td><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15" /></td>
+                      <td height="25" class="textosite"><a href="../enquete/index.html" title="controle de enquetes"><font color="#333333">Controle de enquetes</font></a></td>
+                    </tr>
+                    <tr>
+                      <td><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15" /></td>
+                      <td height="25" class="textosite"><a href="../publicidade/index.html" title="controle de publicidade"><font color="#333333">Controle de publicidade</font></a></td>
+                    </tr>
+                    <tr>
+                      <td><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15" /></td>
+                      <td height="25" class="textosite">                        <a href="../institucional/index.html" title="controle institucional"> <font color="#333333">Controle institucional</font></a></td>
+                    </tr>
+                    <tr> 
+                      <td colspan="2"><img src="../imagem/spacer.gif" width="10" height="7"></td>
+                    </tr>
+                </table></td>
+              </tr>
+              
+                            <tr>
+                <td><p><img src="../imagem/spacer.gif" width="10" height="7" /></p></td>
+              </tr>
+              <tr>
+                <td height="27" bgcolor="#003399"><table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td width="20"><img src="../imagem/lateral/seta_titulo.gif" width="16" height="14" /></td>
+                    <td class="textotitulos">Newsletter</td>
+                  </tr>
+                </table></td>
+              </tr>
+              <tr>
+                <td height="100%" valign="top" bgcolor="#D0DCF4"><table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td width="20"><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15" /></td>
+                    <td height="25" class="textosite"><a href="../mailling/index.html" title="controle de e-mails"><font color="#333333">Controle 
+                      de e-mails</font></a></td>
+                  </tr>
+                  <tr>
+                    <td colspan="2"><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                  </tr>
+                </table></td>
+              </tr>
+              <tr> 
+                <td><p><img src="../imagem/spacer.gif" width="10" height="7"></p></td>
+              </tr>
+                            <tr> 
+                <td height="27" bgcolor="#003399"><table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                    <tr> 
+                      <td width="20"><img src="../imagem/lateral/seta_titulo.gif" width="16" height="14"></td>
+                      <td class="textotitulos">Acesso</td>
+                    </tr>
+                  </table></td>
+              </tr>
+              <tr> 
+                <td bgcolor="#D0DCF4"> <table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+                    <tr> 
+                      <td width="20"><img src="../imagem/lateral/seta_ferramentas.gif" width="14" height="15"></td>
+                      <td height="25" class="textosite"><a href="../painel/index.html" title="controle de usuários"><font color="#333333">Controle 
+                        de usu&aacute;rios</font></a></td>
+                    </tr>
+                    <tr> 
+                      <td colspan="2"><img src="../imagem/spacer.gif" width="10" height="7"></td>
+                    </tr>
+                  </table></td>
+              </tr>
+              <tr> 
+                <td><img src="../imagem/spacer.gif" width="10" height="7"></td>
+              </tr>
+          </table></td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+ 
+    </td>
+	    <td height="100%" valign="top">
+	<script>chama('../mailling-11/index.html')</script> 
+<script language=javascript>
+
+function confirma_01(){
+
+	d = document.form_envia;
+	
+	if(d.nome.value == "" || d.nome.value.substr(0,1) == " "){
+		alert("Você deve informar um nome para este grupo");
+		d.nome.focus();
+		return false;
+	}
+
+}
+
+function confirma_02(){
+	
+	d = document.form_envia;
+	
+		if(d.email.value == ""){
+		alert("Você deve informar o e-mail do contato");
+		d.email.focus();
+		return false;
+	}else{
+		if(d.email.value != ""){
+		var emailReg = "^([0-9,a-z,A-Z]+)([.,_,-]([0-9,a-z,A-Z]+))*[@]([0-9,a-z,A-Z]+)([.,_,-]([0-9,a-z,A-Z]+))*[.]([a-z,A-Z]){2,3}([0-9,a-z,A-Z])?$";
+		var regex = new RegExp(emailReg);
+			if(!regex.test(d.email.value)){
+			alert("E-mail é inválido");
+			d.email.focus();
+			return false;
+			}      
+		}
+	}  
+
+}
+
+function confirma_grupo(){
+
+	d = document.form_pesquisa;
+	
+	if(d.nome_grupo.value == "" || d.nome_grupo.value.substr(0,1) == " "){
+		alert("Você deve indicar o conteúdo desta pesquisa!");
+		d.nome_grupo.focus();
+		return false;
+	}
+
+}
+
+function muda_grupo_mailling(){
+	if(document.getElementById('troca_grupo_mailling').checked == true){
+		document.getElementById('novo_grupo_mailling').disabled = false;
+	}else{
+		document.getElementById('novo_grupo_mailling').disabled = true;
+		document.getElementById('novo_grupo_mailling').value = "";	
+	}
+}
+</script><link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr> 
+          <td height="38" valign="top" background="../imagem/ferramenta/index_ferramenta_btbg_sup.gif"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+              <td width="10"><img src="../imagem/ferramenta/index_ferramenta_inicio_bt.gif" width="10" height="36" /></td>
+                            <td width="108"><a href="../mailling/index.html"><img src="../imagem/icones/grandes/voltar_para_grupos.jpg" alt="" width="140" height="36" border="0" /></a></td>
+              <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+              <td width="108"><a href="#"><img src="../imagem/icones/grandes/novo_email.jpg" alt="incluir um novo item no sistema" width="108" height="36" border="0" /></a><a href="#"></a></td>
+              <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+			                <td width="116"><a href="#" onclick="pesq('pesquisa');fecha('legenda')"><img src="../imagem/icones/grandes/localizar_item.gif" alt="realiza pesquisa por item cadastrado no sistema" width="116" height="36" border="0" /></a></td>
+              <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+                            <td>&nbsp;</td>
+            </tr>
+          </table></td>
+        </tr>
+        <tr> 
+          <td height="100%" valign="top"><table width="98%" height="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+        <tr> 
+          <td><img src="../imagem/spacer.gif" width="10" height="3"></td>
+        </tr>
+        <tr> 
+          <td> <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#6681D9">
+              <tr> 
+                <td width="10" height="30">&nbsp;</td>
+                <td class="textotitulos"><font color="#FFFFFF">&raquo;&raquo; 
+                  Controle de E-mails</font></td>
+              </tr>
+            </table></td>
+        </tr>
+        <tr> 
+          <td height="0%"> <SPAN id="legenda" style="DISPLAY: none" ;> 
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tr bgcolor="#D6DFF5"> 
+                <td width="10" class="textotitulos">&nbsp;</td>
+                <td height="40" class="textotitulos"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                    <tr> 
+                      <td width="25" height="40" class="textosite"><img src="../imagem/icones/pequenas/seta_azul.gif" width="16" height="16"></td>
+                      <td class="textotitulos"><strong><font color="#6681D9">Exibindo 
+                        legendas </font></strong></td>
+                    </tr>
+                  </table></td>
+              </tr>
+              <tr bgcolor="#D6DFF5"> 
+                <td class="textosite">&nbsp;</td>
+                <td class="textosite"> 
+                  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                    <tr> 
+                      <td width="35" class="textosite"> 
+                        <div align="left"><img src="../imagem/icones/pequenas/cliente.gif" width="13" height="17"></div></td>
+                      <td height="20" class="textosite"><strong>Usu&aacute;rio 
+                        administrador: </strong>significa que este usu&aacute;rio 
+                        possiu permiss&otilde;es extras para uso do sistema.</td>
+                    </tr>
+                    <tr> 
+                      <td class="textosite"><div align="left"><img src="../imagem/icones/pequenas/imagem.gif" width="17" height="15"></div></td>
+                      <td height="20" class="textosite"><strong>Imagem: </strong>Significa 
+                        que o usu&aacute;rio possui imagem cadastrada.</td>
+                    </tr>
+                  </table></td>
+              </tr>
+              <tr bgcolor="#D6DFF5"> 
+                <td class="textosite">&nbsp;</td>
+                <td height="26" class="textosite"><font color="#333333">Para mais 
+                  d&uacute;vidas utilize a ajuda do sistema.</font></td>
+              </tr>
+              <tr> 
+                <td colspan="2" background="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg" class="textosite"><img src="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg" width="1" height="9"></td>
+              </tr>
+            </table>
+            </SPAN> </td>
+        </tr>
+        <tr> 
+          <td height="0%"> <SPAN id="pesquisa" style="DISPLAY: none" ;> 
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tr>
+                <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td width="20" bgcolor="#D6DFF5">&nbsp;</td>
+                    <td width="300">
+                                        <table width="94%" border="0" align="center" cellpadding="0" cellspacing="0">
+                                            <tr>
+                        <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                          <form method="post" name="form_pesquisa" id="form_pesquisa2" action="#" onsubmit="return false;">
+                            <tr>
+                              <td height="25" class="textotitulos"><font color="#6681D9">Por Nome
+                                <input name="id_grupo" type="hidden" id="id_grupo" value="3" />
+                                <input name="mostra" type="hidden" id="mostra" value="nome" />
+                                <font color="#6681D9">
+                                  <input name="ativa_nome" type="hidden" id="ativa_nome" value="1" />
+                                  <font color="#6681D9">
+                                  <input name="limpa_email" type="hidden" id="limpa_email" value="1" />
+                                  </font></font></font></td>
+                            </tr>
+                            <tr>
+                              <td class="textosite"><input name="contato_nome" type="text" class="caixapequisa" id="contato_nome" value="" /></td>
+                            </tr>
+                                                        <tr>
+                              <td class="textosite"><font color="#333333">Digite 
+                                aqui o nome do contato</font></td>
+                            </tr>
+                                                        <tr>
+                              <td height="35" valign="bottom" class="textosite"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                  <td><input name="image2" type="image" src="../imagem/icones/grandes/pesquisar.gif" alt="realizar pesquisa" width="92" height="23" /></td>
+                                                                  </tr>
+                              </table></td>
+                            </tr>
+                          </form>
+                        </table></td>
+                      </tr>
+                                            <tr>
+                        <td><img src="../imagem/spacer.gif" width="10" height="6" /></td>
+                      </tr>
+                      <tr>
+                        <td height="1" bgcolor="#000000"><img src="../imagem/spacer.gif" width="10" height="1" /></td>
+                      </tr>
+                      <tr>
+                        <td><table width="95%" border="0" align="center" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td height="17" width="1" style="background-color:#003399"><img src="../imagem/spacer.gif" width="1" height="5" /></td>
+                            <td id="pornome" class="pesquisamenusel"><div align="center">Nome</div></td>
+                            <td id="poremail" class="pesquisamenu" onmouseover="tdover('#D6DFF5', 'poremail')" onmouseout="tdover('#EEF2FB', 'poremail')" onclick="chama('#')"><div align="center">E-mail
+                                                          </div></td>
+                            </tr>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td align="center" valign="top" class="textosite">&nbsp;</td>
+                      </tr>
+                    </table>
+                                          </td>
+                    <td valign="top" bgcolor="#D6DFF5"><table width="97%" border="0" align="center" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                      </tr>
+                      <tr>
+                        <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                          <tr>
+                            <td width="20"><img src="../imagem/icones/pequenas/detalhes.gif" width="17" height="17" /></td>
+                            <td height="25" class="textotitulos"><font color="#003399">Filtros!</font></td>
+                          </tr>
+                        </table></td>
+                      </tr>
+                      <tr>
+                        <td><p align="justify" class="textosite"><font color="#003399">Para ajudar a administra&ccedil;&atilde;o de seus registros, utilize os filtros ao lado seguindo a sua necessidade.</font></p></td>
+                      </tr>
+                      <tr>
+                        <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                </table></td>
+              </tr>
+              <tr>
+                <td background="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg"><img src="../imagem/cabecalho/controle/index_cabecalho_lin_div.jpg" width="1" height="9" /></td>
+              </tr>
+          </table>
+            </SPAN> </td>
+        </tr>
+          
+          <tr> 
+            <td height="100%"><table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+				<script>chama('../mailling-11/index.html')</script>              <tr>
+                <td height="100%"><table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                  <form name="form_deleta" id="form_deleta" method="post" action="#" onsubmit="return false;">
+                  <tr>
+                    <td height="0%"><table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#D6DFF5">
+                      <tr>
+                        <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                              <td class="textotitulos">&nbsp;</td>
+                              <td height="40" class="textotitulos"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                  <tr>
+                                    <td width="25" height="30" class="textosite"><img src="../imagem/icones/pequenas/seta_azul.gif" width="16" height="16" /></td>
+                                    <td height="40" class="textotitulos"><strong><font color="#6681D9">Listagem 
+                                      de e-mails referente ao grupo &raquo;&raquo; Consulta Rápida</font></strong></td>
+                                  </tr>
+                              </table></td>
+                            </tr>
+                            <tr>
+                              <td width="10" class="textosite">&nbsp;</td>
+                              <td height="15" class="textosite"><font color="#333333">Para 
+                                mais detalhes clique no e-mail</font></td>
+                            </tr>
+                                                        <tr>
+                              <td colspan="2" class="textosite"><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                            </tr>
+                        </table></td>
+                        <td width="112" valign="bottom"><input type="image" onclick="return confirm('Esta opera&ccedil;&atilde;o n&atilde;o poder&aacute; ser desfeita. Deseja continuar?')" src="../imagem/icones/grandes/excluir_itens_selecionados.gif" alt="exclui do sistema todos os itens selecionados" width="107" height="38" /></td>
+                      </tr>
+                      <tr bgcolor="#FFFFFF">
+                        <td colspan="2"><img src="../imagem/spacer.gif" width="10" height="3" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                  <tr>
+                    <td height="100%"><table width="100%" height="100%" border="1" cellpadding="0" cellspacing="0" bordercolor="#003399">
+                      <tr>
+                        <td height="25" bgcolor="#003399" class="textorecuo"><strong><font color="#FFFFFF">Listagem 
+                          de E-mails </font></strong></td>
+                      </tr>
+                      <tr>
+                        <td height="100%" valign="top"><table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+                            <tr>
+                              <td height="100%" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                  <tr>
+                                    <td height="22" bgcolor="#D6DFF5" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                      <tr>
+                                        <td width="10"><input name="pai" type="checkbox" id="pai" onclick="marca_desmarca(this.form.id)" /></td>
+                                        <td class="textorecuo"><font color="#000000">Nome</font></td>
+                                      </tr>
+                                    </table></td>
+                                    <td width="45%" bgcolor="#D6DFF5" class="textosite"><font color="#000000">E-mail</font></td>
+                                    <td width="10%" bgcolor="#D6DFF5" class="textosite"><font color="#000000">Detalhes</font></td>
+                                  </tr>
+                                                                    <tr id="tr29" onmouseover="tdover('#E7E6DE', 'tr29')" onmouseout="tdover('#FFFFFF', 'tr29')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta29" value="29" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('29'),
+									fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                                                                      </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333"></font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="29" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr18" onmouseover="tdover('#E7E6DE', 'tr18')" onmouseout="tdover('#FFFFFF', 'tr18')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta18" value="18" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('18'),
+									fecha(29),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="18" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr56" onmouseover="tdover('#E7E6DE', 'tr56')" onmouseout="tdover('#FFFFFF', 'tr56')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta56" value="56" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('56'),
+									fecha(29),fecha(18),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(44),fecha(55),fecha(46),fecha(48),fecha(49),fecha(50),fecha(57),fecha(54),fecha(43),fecha(42),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35),fecha(34),fecha(32)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="56" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr24" onmouseover="tdover('#E7E6DE', 'tr24')" onmouseout="tdover('#FFFFFF', 'tr24')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta24" value="24" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('24'),
+									fecha(29),fecha(18),fecha(56),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="24" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr7" onmouseover="tdover('#E7E6DE', 'tr7')" onmouseout="tdover('#FFFFFF', 'tr7')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta7" value="7" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('7'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="7" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr6" onmouseover="tdover('#E7E6DE', 'tr6')" onmouseout="tdover('#FFFFFF', 'tr6')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta6" value="6" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('6'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="6" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr52" onmouseover="tdover('#E7E6DE', 'tr52')" onmouseout="tdover('#FFFFFF', 'tr52')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta52" value="52" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('52'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(44),fecha(55),fecha(54),fecha(57),fecha(50),fecha(49),fecha(48),fecha(46),fecha(32),fecha(43),fecha(42),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35),fecha(34)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="52" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr33" onmouseover="tdover('#E7E6DE', 'tr33')" onmouseout="tdover('#FFFFFF', 'tr33')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta33" value="33" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('33'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="33" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr16" onmouseover="tdover('#E7E6DE', 'tr16')" onmouseout="tdover('#FFFFFF', 'tr16')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta16" value="16" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('16'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(59),fecha(58),fecha(19),fecha(43),fecha(55),fecha(54),fecha(57),fecha(50),fecha(49),fecha(47),fecha(46),fecha(44),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35),fecha(34),fecha(32)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="16" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr59" onmouseover="tdover('#E7E6DE', 'tr59')" onmouseout="tdover('#FFFFFF', 'tr59')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta59" value="59" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('59'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(58),fecha(19),fecha(44),fecha(55),fecha(46),fecha(48),fecha(49),fecha(50),fecha(54),fecha(43),fecha(42),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35),fecha(34),fecha(32)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="59" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr58" onmouseover="tdover('#E7E6DE', 'tr58')" onmouseout="tdover('#FFFFFF', 'tr58')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta58" value="58" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('58'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(19),fecha(44),fecha(55),fecha(46),fecha(48),fecha(49),fecha(50),fecha(54),fecha(43),fecha(42),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35),fecha(34),fecha(32)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="58" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr19" onmouseover="tdover('#E7E6DE', 'tr19')" onmouseout="tdover('#FFFFFF', 'tr19')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta19" value="19" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('19'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(43),fecha(55),fecha(54),fecha(57),fecha(50),fecha(49),fecha(47),fecha(46),fecha(44),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35),fecha(34),fecha(32)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="19" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr46" onmouseover="tdover('#E7E6DE', 'tr46')" onmouseout="tdover('#FFFFFF', 'tr46')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta46" value="46" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('46'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(44),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(43),fecha(42),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="46" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr55" onmouseover="tdover('#E7E6DE', 'tr55')" onmouseout="tdover('#FFFFFF', 'tr55')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta55" value="55" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('55'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(44),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(48),fecha(46),fecha(34),fecha(43),fecha(42),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="55" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr54" onmouseover="tdover('#E7E6DE', 'tr54')" onmouseout="tdover('#FFFFFF', 'tr54')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta54" value="54" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('54'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(44),fecha(55),fecha(32),fecha(57),fecha(50),fecha(49),fecha(48),fecha(46),fecha(34),fecha(43),fecha(42),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="54" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr32" onmouseover="tdover('#E7E6DE', 'tr32')" onmouseout="tdover('#FFFFFF', 'tr32')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta32" value="32" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('32'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(34),fecha(57),fecha(50),fecha(49),fecha(47),fecha(35),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="32" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr57" onmouseover="tdover('#E7E6DE', 'tr57')" onmouseout="tdover('#FFFFFF', 'tr57')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta57" value="57" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('57'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(44),fecha(55),fecha(46),fecha(48),fecha(49),fecha(50),fecha(54),fecha(43),fecha(42),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35),fecha(34),fecha(32)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="57" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr50" onmouseover="tdover('#E7E6DE', 'tr50')" onmouseout="tdover('#FFFFFF', 'tr50')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta50" value="50" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('50'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(44),fecha(55),fecha(54),fecha(32),fecha(57),fecha(49),fecha(48),fecha(46),fecha(34),fecha(43),fecha(42),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="50" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr49" onmouseover="tdover('#E7E6DE', 'tr49')" onmouseout="tdover('#FFFFFF', 'tr49')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta49" value="49" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('49'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(44),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(48),fecha(46),fecha(34),fecha(43),fecha(42),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="49" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr48" onmouseover="tdover('#E7E6DE', 'tr48')" onmouseout="tdover('#FFFFFF', 'tr48')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta48" value="48" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('48'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(44),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(46),fecha(34),fecha(43),fecha(42),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="48" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr34" onmouseover="tdover('#E7E6DE', 'tr34')" onmouseout="tdover('#FFFFFF', 'tr34')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta34" value="34" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('34'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(35),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="34" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr44" onmouseover="tdover('#E7E6DE', 'tr44')" onmouseout="tdover('#FFFFFF', 'tr44')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta44" value="44" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('44'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(43),fecha(42),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="44" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr43" onmouseover="tdover('#E7E6DE', 'tr43')" onmouseout="tdover('#FFFFFF', 'tr43')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta43" value="43" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('43'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(42),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="43" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr42" onmouseover="tdover('#E7E6DE', 'tr42')" onmouseout="tdover('#FFFFFF', 'tr42')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta42" value="42" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('42'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="42" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr40" onmouseover="tdover('#E7E6DE', 'tr40')" onmouseout="tdover('#FFFFFF', 'tr40')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta40" value="40" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('40'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(39),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="40" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr39" onmouseover="tdover('#E7E6DE', 'tr39')" onmouseout="tdover('#FFFFFF', 'tr39')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta39" value="39" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('39'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(40),fecha(38),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="39" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr38" onmouseover="tdover('#E7E6DE', 'tr38')" onmouseout="tdover('#FFFFFF', 'tr38')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta38" value="38" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('38'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(37),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="38" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr37" onmouseover="tdover('#E7E6DE', 'tr37')" onmouseout="tdover('#FFFFFF', 'tr37')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta37" value="37" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('37'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(38),fecha(36),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="37" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr36" onmouseover="tdover('#E7E6DE', 'tr36')" onmouseout="tdover('#FFFFFF', 'tr36')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta36" value="36" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('36'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(35)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="36" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                    <tr id="tr35" onmouseover="tdover('#E7E6DE', 'tr35')" onmouseout="tdover('#FFFFFF', 'tr35')">
+                                    <td height="22" class="textorecuo"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td width="10"><input type="checkbox" name="deleta35" value="35" />                                          </td>
+                                          <td class="textorecuo"><a href="javascript:void(0);"  title="clique para mais detalhes..."
+									onclick="flip('35'),
+									fecha(29),fecha(18),fecha(56),fecha(24),fecha(7),fecha(6),fecha(52),fecha(33),fecha(16),fecha(59),fecha(58),fecha(19),fecha(46),fecha(55),fecha(54),fecha(32),fecha(57),fecha(50),fecha(49),fecha(47),fecha(34),fecha(44),fecha(43),fecha(41),fecha(40),fecha(39),fecha(38),fecha(37),fecha(36)									"> <font color="#333333">
+                                            xxxxx                                          </font></a></td>
+                                        </tr>
+                                    </table></td>
+                                    <td class="textosite"><font color="#333333">xxxxx@xxxxx.xxx</font></td>
+                                    <td class="textosite"><table width="0%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                                                                  </tr>
+                                    </table></td>
+                                  </tr>
+                                  <tr>
+                                    <td colspan="3" bgcolor="#E7E6DE" class="textorecuo"><span id="35" style="DISPLAY: none" ;>
+                                      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                              <tr>
+                                                <td width="21">&nbsp;</td>
+                                                <td height="20" class="textosite">&nbsp;</td>
+                                              </tr>
+                                          </table></td>
+                                          <td width="100" valign="bottom"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="7" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#"><img src="../imagem/icones/grandes/editar_item.gif" alt="edita o item selecionado" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                              <tr>
+                                                <td><a href="#" onclick="return confirm('Deseja continuar com esta opera&ccedil;&atilde;o?')"><img src="../imagem/icones/grandes/excluir_item.gif" alt="exclui item do sistema" width="92" height="23" border="0" /></a></td>
+                                              </tr>
+                                              <tr>
+                                                <td><img src="../imagem/spacer.gif" width="10" height="5" /></td>
+                                              </tr>
+                                          </table></td>
+                                        </tr>
+                                      </table>
+                                    </span> </td>
+                                  </tr>
+                                                                                                  </table></td>
+                            </tr>
+                            <tr>
+                              <td height="36" bgcolor="#6681D9"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                                                <tr>
+                                  <td width="10">&nbsp;</td>
+                                  <td><span class="textosite" style="color:#FFF">
+                                    <font color="#FFFFFF">Visualizando <strong>1 - 30</strong> de <strong>36</strong> registros</font>                                  </span></td>
+                                  <td><table width="0" border="0" align="right" cellpadding="5" cellspacing="0">
+                                    <tr>
+                                                                            <td><div align="center">
+                                        <table title="página 1" id="pagina1" width="20" border="0" align="center" cellpadding="2" cellspacing="0" class="paginacao_select">
+                                          <tr>
+                                            <td><div align="center" >
+                                              1                                            </div></td>
+                                          </tr>
+                                        </table>
+                                      </div></td>
+                                                                            <td><div align="center">
+                                        <table title="página 2" id="pagina2" width="20" border="0" align="center" cellpadding="2" cellspacing="0" class="paginacao" onmouseover="paginacao_over(2)" onmouseout="paginacao_out(2)" onclick="chama('../mailling-p2/index.html')">
+                                          <tr>
+                                            <td><div align="center" >
+                                              2                                            </div></td>
+                                          </tr>
+                                        </table>
+                                      </div></td>
+                                                                                                                  <td class="textosite"><div align="center">
+                                        <table title="próxima página" width="20" id="paginap" border="0" align="center" cellpadding="2" cellspacing="0" class="paginacao" onmouseover="paginacao_over('p')" onmouseout="paginacao_out('p')" onclick="chama('../mailling-p2/index.html')">
+                                          <tr>
+                                            <td>&raquo;</td>
+                                          </tr>
+                                        </table>
+                                      </div></td>
+                                                                                                                </tr>
+                                  </table></td>
+                                  <td width="10">&nbsp;</td>
+                                </tr>
+                              </table></td>
+                            </tr>
+                        </table></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                  </form>
+                </table></td>
+              </tr>
+				            </table></td>
+          </tr>
+          <tr>
+            <td height="0%">&nbsp;</td>
+          </tr>
+      </table>
+      
+    </td>
+        </tr>
+        <tr> 
+          
+    <td height="38" valign="bottom" background="../imagem/ferramenta/index_ferramenta_btbg_if.gif"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="10"><img src="../imagem/ferramenta/index_ferramenta_inicio_bt.gif" width="10" height="36" /></td>
+                <td width="108"><a href="../mailling/index.html"><img src="../imagem/icones/grandes/voltar_para_grupos.jpg" alt="" width="140" height="36" border="0" /></a></td>
+        <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+        <td width="108"><a href="#"><img src="../imagem/icones/grandes/novo_email.jpg" alt="incluir um novo item no sistema" width="108" height="36" border="0" /></a><a href="#"></a></td>
+        <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+                <td width="116"><a href="#" onclick="pesq('pesquisa');fecha('legenda')"><img src="../imagem/icones/grandes/localizar_item.gif" alt="realiza pesquisa por item cadastrado no sistema" width="116" height="36" border="0" /></a></td>
+        <td width="9"><img src="../imagem/ferramenta/index_ferramenta_inicio_div.gif" width="9" height="36" /></td>
+                <td>&nbsp;</td>
+      </tr>
+    </table></td>
+        </tr>
+      </table>
+	</td>
+  </tr>
+</table>
+          </td>
+        </tr>
+        <tr>
+          <td height="0"><link href="../imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr> 
+    <td background="../imagem/base/index_base_bg_sup.gif"> <div align="right">
+        <table width="98%" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td><div align="right" class="textosite"><strong><font color="#999999">Vers&atilde;o 
+                3.0</font></strong></div></td>
+            <td width="5"><img src="../imagem/base/index_base_bg_sup.gif" width="5" height="26"></td>
+          </tr>
+        </table>
+      </div></td>
+  </tr>
+  <tr> 
+    <td background="../imagem/base/index_base_bg_if.gif"><img src="../imagem/base/index_base_bg_if.gif" width="3" height="11"></td>
+  </tr>
+</table>
+</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

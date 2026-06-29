@@ -1,0 +1,74 @@
+<link href="imagem/estilo/estilo.css" rel="stylesheet" type="text/css">
+<title>:: ADMIN :: Angelo Recursos de Multas ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::</title>
+<body onLoad="return loga()" bgcolor="#6375D6" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<script language=javascript>
+ function loga(){
+      document.form_loga.login.focus();
+    }
+	
+ function confirma(){
+    
+    if(document.form_loga.login.value==""){
+      alert("Login inválido!");
+      document.form_loga.login.focus();
+      return false;
+    }
+    if(document.form_loga.senha.value==""){
+      alert("Senha inválida inválido!");
+      document.form_loga.senha.focus();
+      return false;
+    }
+}
+</script>
+<table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="100%" valign="middle">
+<table width="300" border="0" align="center" cellpadding="0" cellspacing="0" class="bordatabela">
+        <tr> 
+          <td height="27" bgcolor="#003399"><table width="96%" border="0" align="right" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td width="20"><img src="imagem/lateral/seta_titulo.gif" width="16" height="14"></td>
+                <td class="textotitulos">Login</td>
+              </tr>
+            </table></td>
+        </tr>
+        <tr> 
+          <td height="100%" valign="top" bgcolor="#D0DCF4"> 
+            <table width="90%" border="0" align="center" cellpadding="0" cellspacing="0">
+              <tr>
+                <td class="textosite"><img src="imagem/spacer.gif" width="10" height="10"></td>
+              </tr>
+              <tr> 
+                <td class="textosite"><font color="#333333">Sistema Remoto &eacute; 
+                  um sistema criado e desenvolvido para gerenciar websites. Por favor entre com os seus dados de usu&aacute;rio e senha.</font></td>
+              </tr>
+              <tr> 
+                <td>&nbsp;</td>
+              </tr>
+              <tr> 
+                <td>
+                    <table width="100%" border="0" cellspacing="3" cellpadding="0">
+                      <form data-sgen="login" action="painel/index.html" method="get" onsubmit="window.location.href='painel/index.html';return false;">
+					  <tr> 
+                        <td width="19%" class="textosite"><div align="left"><font color="#333333">Login:</font> xxxxx </div></td>
+                        <td width="81%"><input name="login" type="text" class="lsloga" id="login"></td>
+                      </tr>
+                      <tr> 
+                        <td class="textosite"><div align="left"><font color="#333333">Senha:</font></div></td>
+                        <td><input name="senha" type="password" class="lsloga" id="senha"></td>
+                      </tr>
+                      <tr> 
+                        <td colspan="2" class="textosite"><input name="image" type="image" src="imagem/icones/grandes/realizar_login.gif" width="113" height="38"></td>
+                      </tr>
+					  </form> 
+                    </table>
+                 </td>
+              </tr>
+              <tr> 
+                <td>&nbsp;</td>
+              </tr>
+            </table> </td>
+        </tr>
+      </table></td>
+  </tr>
+</table>

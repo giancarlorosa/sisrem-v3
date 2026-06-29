@@ -1,0 +1,558 @@
+A.textodefault {
+	FONT-SIZE: 11px;
+	COLOR: #000000;
+	LINE-HEIGHT: 18px;
+	FONT-FAMILY: Tahoma;
+	TEXT-DECORATION: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+
+}
+A.textodefault:hover {
+	FONT-SIZE: 12px;
+	COLOR: #CC9900;
+	LINE-HEIGHT: 18px;
+	TEXT-DECORATION: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+
+
+}
+A:link {
+	COLOR: #CC9900;
+	font-family: Tahoma;
+. Além das necessárias garantias de fábrica, o Motocarga Formigão tem muita qualidade e pode ser consertados em qualquer oficina de motocicleta. Todas suas partes e peças são facilmente encontradas no mercado.;
+	FONT-FAMILY: Tahoma;
+	TEXT-DECORATION: none;
+	xfont-size: 11px;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+
+}
+A:visited {
+	COLOR: #CC9900;
+	FONT-FAMILY: Tahoma;
+	TEXT-DECORATION: none;
+	xfont-size: 11px;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+
+}
+A:active {
+	COLOR: #CC9900;
+	FONT-FAMILY: Tahoma;
+	TEXT-DECORATION: underline;
+	xfont-size: 11px;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+
+}
+A:hover {
+	COLOR: #CC9900;
+	FONT-FAMILY: Tahoma;
+	TEXT-DECORATION: underline;
+	xfont-size: 11px;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+
+}
+.textosite {
+	FONT-SIZE: 11px;
+	COLOR: #716951;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	line-height: 17px;
+	font-family: Tahoma;
+}
+.letrasmiudas {
+	FONT-SIZE: 9px;
+	COLOR: #009900;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	line-height: 12px;
+	font-family: Tahoma;
+}
+.data {
+	FONT-SIZE: 12px;
+	COLOR: #990000;
+	text-transform: none;
+	font-style: normal;
+	font-weight: bold;
+	font-variant: normal;
+	line-height: 16px;
+	font-family: Tahoma;
+	padding: 3px;
+}
+.textoapresentacao {
+	FONT-SIZE: 10px;
+	COLOR: #CCCCCC;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	line-height: 17px;
+	font-family: Tahoma;
+}
+.textomaior {
+	FONT-SIZE: 13px;
+	COLOR: #CCCCCC;
+	text-transform: none;
+	font-style: normal;
+	font-weight: bold;
+	font-variant: normal;
+	line-height: 17px;
+	font-family: Tahoma;
+	padding-left: 10px;
+}
+.textotitulos {
+
+	FONT-SIZE: 13px;
+	COLOR: #CCCCCC;
+	text-transform: none;
+	font-style: normal;
+	font-weight: bold;
+	font-variant: normal;
+	line-height: 17px;
+	font-family: Tahoma;
+}
+.textorecuo {
+	FONT-SIZE: 11px;
+	COLOR: #000000;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	line-height: 17px;
+	font-family: Tahoma;
+	padding-left: 10px;
+
+}
+.bordatabela {
+	background-color:#D6DFF5;
+	border: 1px solid #003399;
+
+}
+.caixapadrao {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 230px;
+	border: 1px solid #6681D9;
+
+}
+.caixacidade {
+
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 167px;
+	border: 1px solid #6681D9;
+}
+.caixaddd {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 18px;
+	border: 1px solid #6681D9;
+	text-align: center;
+
+}
+.caixaestado {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 40px;
+	border: 1px solid #6681D9;
+}
+.caixaperfil {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 40px;
+	border: 1px solid #6681D9;
+	text-align:center;
+}
+.caixafone {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 123px;
+	border: 1px solid #6681D9;
+}
+.caixaloginsenha {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 90px;
+	border: 1px solid #6681D9;
+}
+.caixafuncao {
+
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 167px;
+	border: 1px solid #6681D9;
+}
+.lsloga {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #EEF0FB;
+	width: 123px;
+	border: 1px solid #003399;
+}
+.caixapequisa {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #EEF0FB;
+	width: 100%;
+	border: 1px solid #003399;
+}
+.caixapesquisadia {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #EEF0FB;
+	width: 40px;
+	border: 1px solid #003399;
+}
+.caixapesquisadia {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #EEF0FB;
+	width: 40px;
+	border: 1px solid #003399;
+}
+.caixapesquisames {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #EEF0FB;
+	width: 100px;
+	border: 1px solid #003399;
+}
+.caixapesquisaano {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #EEF0FB;
+	width: 50px;
+	border: 1px solid #003399;
+}
+.caixanews {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 400px;
+	border: 1px solid #6681D9;
+}
+.caixarg {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 75px;
+	border: 1px solid #6681D9;
+}
+.caixaano {
+
+
+
+
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 50px;
+	border: 1px solid #6681D9;
+}
+.caixacivil {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 90px;
+	border: 1px solid #6681D9;
+}
+.caixacliente {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 291px;
+	border: 1px solid #6681D9;
+}
+.caixafonemenor {
+
+
+
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 57px;
+	border: 1px solid #6681D9;
+}
+.caixacemporcento {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 100%;
+	border: 1px solid #6681D9;
+}
+.caixatexto {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 400px;
+	border: 1px solid #6681D9;
+	height: 120px;
+}
+.caixatextomenor {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 400px;
+	border: 1px solid #6681D9;
+	height: 80px;
+}
+.bordadetalhes {
+
+	FONT-SIZE: 11px;
+	COLOR: #000000;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	line-height: 17px;
+	font-family: Tahoma;
+	padding-left: 10px;
+	border: 2px solid #CECDCC;
+}
+.caixasinopse {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 400px;
+	border: 1px solid #6681D9;
+	height: 60px;
+}
+.caixacalendariomes {
+	FONT-SIZE: 11px;
+	COLOR: #333333;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #E4E4E4;
+	width: 90px;
+	border: 1px solid #000000;
+}
+.caixacalendarioano {
+	FONT-SIZE: 11px;
+	COLOR: #333333;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #E4E4E4;
+	width: 50px;
+	border: 1px solid #000000;
+}
+.caixaformato {
+	FONT-SIZE: 11px;
+	COLOR: #666666;
+	text-transform: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	font-family: Tahoma;
+	background-color: #ECE9D8;
+	width: 30px;
+	border: 1px solid #6681D9;
+	text-align: center;
+
+
+}
+.paginacao{
+	border:solid 2px #ffffff;
+	background-color:#003399;
+	width:22px;
+	height:22px;
+	cursor:pointer;
+	FONT-SIZE: 11px;
+	font-family: Tahoma;
+	color:#FFF;
+	width:25px;
+	height:25px;
+	font-weight:bold;
+	text-align:center;
+}
+
+.paginacao_over{
+	border:solid 2px #003399;
+	background-color:#D6DFF5;
+	cursor:pointer;
+	FONT-SIZE: 11px;
+	font-family: Tahoma;
+	color:#003399;
+	width:25px;
+	height:25px;
+	font-weight:bold;
+	text-align:center;
+}
+.paginacao_select{
+	border:solid 2px #003399;
+	background-color:#ffffff;
+	FONT-SIZE: 11px;
+	font-family: Tahoma;
+	color:#003399;
+	width:25px;
+	height:25px;
+	font-weight:bold;
+	text-align:center;
+}
+.pesquisamenusel{
+	FONT-SIZE: 9px;
+	font-family: Tahoma;
+	background-color:#003399;
+	color:#ffffff;
+	font-weight:bold;
+	border-bottom:solid 1px #003399;
+	border-right:solid 1px #003399;
+	cursor:default;
+}
+.pesquisamenu{
+	FONT-SIZE: 9px;
+	font-family: Tahoma;
+	background-color:#EEF2FB;
+	color:#003399;
+	border-bottom:solid 1px #003399;
+	border-right:solid 1px #003399;
+	cursor:pointer;
+}
